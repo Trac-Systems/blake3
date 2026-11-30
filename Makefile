@@ -9,10 +9,11 @@ WASM_OUT_ESM = dist/wasm/internal/blake3_wasm.mjs
 WASM_OUT_PORTABLE = dist/wasm/internal/blake3_wasm_portable.js
 
 define wasm-compile-cjs =
-emcc -O3 -msimd128 -msse4.1 $^ -o $@ \
+emcc -O3 -msimd128 -msse4.1 $(EM_WASM_SRC) -o $@ \
 	-sEXPORTED_FUNCTIONS=_malloc,_free -sEXPORTED_RUNTIME_METHODS=ccall \
 	-Iblake3-src/c -sMODULARIZE=1 -s 'EXPORT_NAME="createBlake3"' \
 	-sASSERTIONS=0 \
+	-sWASM_ASYNC_COMPILATION=0 \
 	-sALLOW_MEMORY_GROWTH=0 \
 	-flto \
 	-sENVIRONMENT=web,webview,worker,node,shell \
@@ -50,7 +51,7 @@ endef
 
 all: dist/wasm/blake3.js dist/wasm/blake3.mjs dist/wasm/blake3_rn.js
 
-$(WASM_OUT_CJS): $(EM_WASM_SRC)
+$(WASM_OUT_CJS): $(EM_WASM_SRC) Makefile
 	mkdir -p $(dir $@)
 	$(wasm-compile-cjs)
 
