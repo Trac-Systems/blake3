@@ -1,6 +1,10 @@
 {
   "name": "@tracsystems/blake3",
   "version": "0.0.17",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Trac-Systems/blake3.git"
+  },
   "scripts": {
     "build": "make",
     "clean": "make clean",
