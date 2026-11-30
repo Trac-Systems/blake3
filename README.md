@@ -12,11 +12,11 @@ After building, `npm run test` will run the unit tests.
 
 ## Release
 
-In the npm settings for `@tracsystems/blake3`, add a GitHub Actions trusted publisher with organization `Trac-Systems`, repository `blake3`, and workflow filename `ci.yml`. Leave the environment blank and enable **Allow npm publish**. [npm Trusted Publishing documentation](https://docs.npmjs.com/trusted-publishers/)
+In the npm settings for `@tracsystems/blake3`, add a GitHub Actions trusted publisher with organization `Trac-Systems`, repository `blake3`, and workflow filename `publish.yml`. Leave the environment blank and enable **Allow npm publish**. [npm Trusted Publishing documentation](https://docs.npmjs.com/trusted-publishers/)
 
-To create a release, simply tag the current HEAD as `vx.x.x` e.g.: v0.0.2 and the push to the github remote. It is expected that the contents of [package.json](./package.json) will be aligned with the tag.
+Create a tag in the form `vX.Y.Z` from a commit whose `package.json` version matches the tag. Push the tag and publish a GitHub Release for it. The release workflow builds and tests the tagged commit, then publishes the tested artifact to npm.
 
-```
-blake3$ git tag -a v0.0.1 -m "Release version 0.0.1"
-blake3$ git push origin v0.0.1
+```sh
+git tag -a vX.Y.Z -m "Release vX.Y.Z"
+git push origin vX.Y.Z
 ```
